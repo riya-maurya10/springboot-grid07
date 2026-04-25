@@ -1,0 +1,112 @@
+{
+  "info": {
+    "name": "Spring Boot Grid07 API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Phase 1 - Create Post",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://localhost:8087/api/posts" },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"content\": \"Hello World post\",\n  \"authorId\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "Phase 1 - Like a Post",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": { "raw": "http://localhost:8087/api/posts/1/like" }
+      }
+    },
+    {
+      "name": "Phase 1 - Human Comment",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://localhost:8087/api/posts/1/comments" },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"content\": \"Nice post!\",\n  \"authorId\": 2,\n  \"depthLevel\": 1,\n  \"bot\": false,\n  \"botId\": null,\n  \"humanId\": null\n}"
+        }
+      }
+    },
+    {
+      "name": "Phase 2 - Bot Comment (Allowed)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://localhost:8087/api/posts/1/comments" },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"content\": \"Bot reply\",\n  \"authorId\": 10,\n  \"depthLevel\": 1,\n  \"bot\": true,\n  \"botId\": 1,\n  \"humanId\": 5\n}"
+        }
+      }
+    },
+    {
+      "name": "Phase 2 - Bot Cooldown Test (429)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://localhost:8087/api/posts/1/comments" },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"content\": \"Bot reply again\",\n  \"authorId\": 10,\n  \"depthLevel\": 1,\n  \"bot\": true,\n  \"botId\": 1,\n  \"humanId\": 5\n}"
+        }
+      }
+    },
+    {
+      "name": "Phase 2 - Depth Cap Test (429)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://localhost:8087/api/posts/1/comments" },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"content\": \"Too deep comment\",\n  \"authorId\": 2,\n  \"depthLevel\": 21,\n  \"bot\": false,\n  \"botId\": null,\n  \"humanId\": null\n}"
+        }
+      }
+    },
+    {
+      "name": "Phase 2 - Horizontal Cap Test (send 101 times)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://localhost:8087/api/posts/1/comments" },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"content\": \"Spam bot reply\",\n  \"authorId\": 10,\n  \"depthLevel\": 1,\n  \"bot\": true,\n  \"botId\": 200,\n  \"humanId\": 999\n}"
+        }
+      }
+    },
+    {
+      "name": "Phase 3 - Bot Notification (immediate)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://localhost:8087/api/posts/1/comments" },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"content\": \"Notification test 1\",\n  \"authorId\": 10,\n  \"depthLevel\": 1,\n  \"bot\": true,\n  \"botId\": 50,\n  \"humanId\": 77\n}"
+        }
+      }
+    },
+    {
+      "name": "Phase 3 - Bot Notification (queued)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://localhost:8087/api/posts/1/comments" },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"content\": \"Notification test 2\",\n  \"authorId\": 11,\n  \"depthLevel\": 1,\n  \"bot\": true,\n  \"botId\": 51,\n  \"humanId\": 77\n}"
+        }
+      }
+    }
+  ]
+}
